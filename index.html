@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Chat Salesforce</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f7f9;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 { color: #00A1E0; }
+        p { color: #555; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Prueba de Embedded Messaging</h1>
+        <p>El chat debería aparecer en la esquina inferior derecha de esta página.</p>
+        <p>Si no aparece, revisa la consola (F12) para ver si hay errores de CORS o de configuración.</p>
+    </div>
+
+    <script type='text/javascript'>
+        function initEmbeddedMessaging() {
+            try {
+                embeddedservice_bootstrap.settings.language = 'es_MX'; 
+
+                embeddedservice_bootstrap.init(
+                    '00DHZ000006bOsk',
+                    'PZ_PLUZWEBB2B_UAT',
+                    'https://pluz--uat.sandbox.my.site.com/ESWPZPLUZWEBB2BUAT1760887776730',
+                    {
+                        scrt2URL: 'https://pluz--uat.sandbox.my.salesforce-scrt.com'
+                    }
+                );
+            } catch (err) {
+                console.error('Error loading Embedded Messaging: ', err);
+            }
+        };
+    </script>
+    
+    <script type='text/javascript' 
+            src='https://pluz--uat.sandbox.my.site.com/ESWPZPLUZWEBB2BUAT1760887776730/assets/js/bootstrap.min.js' 
+            onload='initEmbeddedMessaging()'>
+    </script>
+
+</body>
+</html>
