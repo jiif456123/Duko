@@ -3,34 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prueba de Chat Salesforce</title>
+    <title>Prueba de Chat Salesforce - Botón Centrado</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
+        /* Estilos para centrar todo en la pantalla */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #f4f7f9;
         }
+
         .container {
             text-align: center;
-            padding: 2rem;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
         }
-        h1 { color: #00A1E0; }
-        p { color: #555; }
+
+        h1 {
+            color: #1a1a1a;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #606770;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        /* Estilos del Botón Personalizado en el centro */
+        .chat-button {
+            background-color: #0070d2; /* Color azul Salesforce */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        }
+
+        .chat-button:hover {
+            background-color: #005fb2;
+            transform: translateY(-2px);
+        }
+
+        .chat-button:active {
+            transform: translateY(1px);
+        }
+
+        .chat-button:disabled {
+            background-color: #a8b3bc;
+            cursor: not-allowed;
+        }
+
+        /* Ocultar el botón por defecto de Salesforce si llegara a aparecer */
+        .embeddedServiceHelpButton .helpButton .uiButton {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>Prueba de Embedded Messaging</h1>
-        <p>El chat debería aparecer en la esquina inferior derecha de esta página.</p>
-        <p>Si no aparece, revisa la consola (F12) para ver si hay errores de CORS o de configuración.</p>
+        <h1>Soporte Técnico</h1>
+        <p>Haz clic en el botón de abajo para iniciar una conversación con nuestro equipo de Pluz UAT.</p>
+        
+        <button id="customChatButton" class="chat-button" onclick="openSalesforceChat()">
+            Iniciar Chat
+        </button>
     </div>
 
     <script type='text/javascript'>
@@ -47,15 +96,19 @@
                     }
                 );
             } catch (err) {
-                console.error('Error loading Embedded Messaging: ', err);
+                console.error('Error al inicializar Salesforce Embedded Messaging: ', err);
             }
         };
-    </script>
-    
-    <script type='text/javascript' 
-            src='https://pluz--uat.sandbox.my.site.com/ESWPZPLUZWEBB2BUAT1760887776730/assets/js/bootstrap.min.js' 
-            onload='initEmbeddedMessaging()'>
-    </script>
 
-</body>
-</html>
+        // FUNCIÓN PARA ABRIR EL CHAT CON TU BOTÓN
+        function openSalesforceChat() {
+            try {
+                // Verificamos si la librería de Salesforce ya cargó
+                if (typeof embeddedservice_bootstrap !== 'undefined') {
+                    // Intentamos abrir el chat
+                    embeddedservice_bootstrap.util.openMessager();
+                } else {
+                    alert('El servicio de chat aún no está cargado. Por favor, espera un momento o recarga la página.');
+                    console.error('embeddedservice_bootstrap no está definido.');
+                }
+            } catch (
